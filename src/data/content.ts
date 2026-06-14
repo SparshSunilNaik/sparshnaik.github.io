@@ -9,7 +9,7 @@ export const projects: Project[] = [
     problem: 'Enable autonomous navigation through natural language instructions.',
     approach: 'Combine vision-language understanding with navigation policies.',
     outcome: 'Demonstrated language-guided navigation capabilities.',
-    githubUrl: 'https://github.com/sparshnaik/egonav',
+    githubUrl: 'https://github.com/SparshSunilNaik/EgoNav.git',
   },
   {
     id: 'synapse',
@@ -19,7 +19,7 @@ export const projects: Project[] = [
     problem: 'Personalized learning often lacks contextual retrieval and adaptation.',
     approach: 'Built GraphRAG retrieval with adaptive assessments and knowledge visualization.',
     outcome: 'Created an intelligent tutoring platform with topic-aware learning support.',
-    githubUrl: 'https://github.com/sparshnaik/synapse-ai-tutor',
+    githubUrl: 'https://github.com/Gen-AI-Hackathon-2026/Team-A2.git',
   },
   {
     id: 'profit-rl',
@@ -39,7 +39,7 @@ export const projects: Project[] = [
     problem: 'Models often fail when deployed outside training distributions.',
     approach: 'Studied techniques for learning domain-invariant representations.',
     outcome: 'Improved cross-domain robustness and generalization behavior.',
-    githubUrl: 'https://github.com/sparshnaik/domain-generalization',
+    githubUrl: 'https://github.com/SparshSunilNaik/domain-bed.git',
   },
   {
     id: 'cloud-5g',
@@ -122,10 +122,10 @@ export const timeline: TimelineEntryRich[] = [
 ]
 
 export const links = {
-  email: 'mailto:sparshnaik@example.com',
-  github: 'https://github.com/sparshnaik',
-  linkedin: 'https://linkedin.com/in/sparshnaik',
-  resume: '/resume.pdf',
+  email: 'mailto:ssn7406n@gmail.com',
+  github: 'https://github.com/SparshSunilNaik',
+  linkedin: 'https://www.linkedin.com/in/sparsh-naik-032362267',
+  resume: 'https://drive.google.com/file/d/1dQ53elmsHMWTLve4BrA4KNFZOZWW7K4l/view?usp=drive_link',
 }
 
 export const interests = [
@@ -138,7 +138,6 @@ export const interests = [
 
 export const technologies = [
   'PyTorch',
-  'ROS2',
   'Docker',
   'Kubernetes',
   'Open5GS',
@@ -150,5 +149,4 @@ export const technologies = [
 
 export const currentlyBuilding = [
   { label: 'EgoNav', targetId: 'egonav' },
-  { label: 'Synapse AI Tutor', targetId: 'synapse' },
 ]
