@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { projects } from '../../data/content'
 import { fadeUp, staggerContainer } from '../../utils/animations'
@@ -7,7 +8,25 @@ function padNumber(n: number): string {
   return String(n).padStart(2, '0')
 }
 
+const CATEGORIES = [
+  'All',
+  'Autonomous Systems',
+  'Machine Learning',
+  'Reinforcement Learning',
+  'Deep Learning',
+  'Computer Vision',
+  'Systems',
+  'IoT',
+]
+
 export default function Projects() {
+  const [activeCategory, setActiveCategory] = useState('All')
+
+  const filtered =
+    activeCategory === 'All'
+      ? projects
+      : projects.filter((p) => p.category === activeCategory)
+
   return (
     <section className="projects" id="work">
       <div className="container">
@@ -25,9 +44,29 @@ export default function Projects() {
             Projects
           </motion.h2>
           <motion.p className="section-subtitle" variants={fadeUp}>
-            A selection of engineering work spanning AI systems, robotics,
-            research, and infrastructure.
+            Engineering work spanning autonomous systems, AI research, cloud
+            infrastructure, and applied machine learning.
           </motion.p>
+        </motion.div>
+
+        <motion.div
+          className="projects__filters"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-40px' }}
+        >
+          {CATEGORIES.map((cat) => (
+            <motion.button
+              key={cat}
+              variants={fadeUp}
+              className={`projects__filter-btn ${activeCategory === cat ? 'projects__filter-btn--active' : ''}`}
+              onClick={() => setActiveCategory(cat)}
+              type="button"
+            >
+              {cat}
+            </motion.button>
+          ))}
         </motion.div>
 
         <motion.div
@@ -36,33 +75,57 @@ export default function Projects() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-40px' }}
+          key={activeCategory}
         >
-          {projects.map((project, index) => (
+          {filtered.map((project, index) => (
             <motion.article
               key={project.id}
               id={`project-${project.id}`}
-              className="project-card"
+              className={`project-card ${project.featured ? 'project-card--featured' : ''}`}
               variants={fadeUp}
             >
               <div className="project-card__top-bar">
                 <span className="project-card__number">{padNumber(index + 1)}</span>
+                <div className="project-card__meta">
+                  {project.category && (
+                    <span className="project-card__category">{project.category}</span>
+                  )}
+                  {project.status && (
+                    <span className="project-card__status">{project.status}</span>
+                  )}
+                  {project.year && (
+                    <span className="project-card__year">{project.year}</span>
+                  )}
+                </div>
                 <div className="project-card__links">
-                  <a
-                    href={project.githubUrl}
-                    className="project-card__link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    GitHub <span className="project-card__link-arrow">↗</span>
-                  </a>
-                  {project.caseStudyUrl && (
+                  {project.githubUrl && (
                     <a
-                      href={project.caseStudyUrl}
+                      href={project.githubUrl}
                       className="project-card__link"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      View Project <span className="project-card__link-arrow">↗</span>
+                      GitHub <span className="project-card__link-arrow">↗</span>
+                    </a>
+                  )}
+                  {project.demoUrl && (
+                    <a
+                      href={project.demoUrl}
+                      className="project-card__link"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Demo <span className="project-card__link-arrow">↗</span>
+                    </a>
+                  )}
+                  {project.documentationUrl && (
+                    <a
+                      href={project.documentationUrl}
+                      className="project-card__link"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Docs <span className="project-card__link-arrow">↗</span>
                     </a>
                   )}
                 </div>
@@ -73,7 +136,9 @@ export default function Projects() {
 
               <div className="project-card__tags">
                 {project.tags.map((tag) => (
-                  <span key={tag} className="project-card__tag">{tag}</span>
+                  <span key={tag} className="project-card__tag">
+                    {tag}
+                  </span>
                 ))}
               </div>
 
@@ -94,6 +159,10 @@ export default function Projects() {
             </motion.article>
           ))}
         </motion.div>
+
+        {filtered.length === 0 && (
+          <p className="projects__empty">No projects in this category.</p>
+        )}
       </div>
     </section>
   )

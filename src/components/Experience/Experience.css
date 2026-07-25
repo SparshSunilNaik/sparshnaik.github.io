@@ -1,0 +1,139 @@
+.experience {
+  position: relative;
+}
+
+.experience__header {
+  margin-bottom: 64px;
+}
+
+.experience__columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  margin-bottom: 64px;
+}
+
+.experience__col-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-ghost);
+  margin-bottom: 28px;
+}
+
+.experience__entry {
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+}
+
+.experience__entry:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.experience__entry-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.experience__role {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.experience__dates {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-faint);
+  white-space: nowrap;
+  margin-top: 2px;
+}
+
+.experience__org {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.experience__grade {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--text-faint);
+  margin-top: 4px;
+}
+
+.experience__bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.experience__bullet {
+  font-size: 13.5px;
+  color: var(--text-body);
+  line-height: 1.65;
+  padding-left: 14px;
+  position: relative;
+}
+
+.experience__bullet::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  color: var(--text-ghost);
+}
+
+/* Achievements section */
+.experience__achievements {
+  padding-top: 48px;
+  border-top: 1px solid var(--border);
+}
+
+.experience__achievement-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 0;
+}
+
+.experience__achievement {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.experience__achievement-bullet {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  color: var(--text-ghost);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.experience__achievement-text {
+  font-size: 15px;
+  color: var(--text-body);
+  line-height: 1.65;
+}
+
+@media (max-width: 900px) {
+  .experience__columns {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+}
+
+@media (max-width: 768px) {
+  .experience__entry-header {
+    flex-direction: column;
+    gap: 4px;
+  }
+}

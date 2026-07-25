@@ -5,7 +5,8 @@ import './Nav.css'
 
 const navItems = [
   { label: 'Work', href: '#work' },
-  { label: 'Focus', href: '#focus' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Experience', href: '#experience' },
   { label: 'Journey', href: '#journey' },
   { label: 'Contact', href: '#contact' },
 ]

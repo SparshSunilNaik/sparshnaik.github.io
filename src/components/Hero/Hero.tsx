@@ -42,8 +42,9 @@ export default function Hero() {
           </motion.h1>
 
           <motion.p className="hero__subheading" variants={fadeUp}>
-            CS(AI) student focused on AI systems, edge deployment, robotics,
-            research, and infrastructure engineering.
+            CS(AI) student at KLE Technological University. Working on autonomous
+            robotic navigation, 5G edge platforms, applied ML research, and
+            cloud infrastructure.
           </motion.p>
 
           <motion.div className="hero__status" variants={fadeUp}>
