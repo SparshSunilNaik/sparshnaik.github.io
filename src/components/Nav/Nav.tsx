@@ -1,87 +1,169 @@
 import { useState, useEffect } from 'react'
-import { Sun, Moon } from 'lucide-react'
-import { useTheme } from '../../context/ThemeContext'
+import { ArrowUpRight, Menu, X, FileText } from 'lucide-react'
+import { links } from '../../data/content'
+import { GithubIcon, LinkedinIcon } from '../common/Icons'
 import './Nav.css'
 
-const navItems = [
+const navLinks = [
   { label: 'Work', href: '#work' },
-  { label: 'Skills', href: '#skills' },
+  { label: 'Research', href: '#research' },
   { label: 'Experience', href: '#experience' },
-  { label: 'Journey', href: '#journey' },
+  { label: 'Stack', href: '#stack' },
+  { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ]
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
-  const { theme, toggleTheme } = useTheme()
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 20)
+    }
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : ''
-    return () => { document.body.style.overflow = '' }
+    return () => {
+      document.body.style.overflow = ''
+    }
   }, [mobileOpen])
 
-  const handleMobileClick = (href: string) => {
+  const handleMobileNavClick = (href: string) => {
     setMobileOpen(false)
     const el = document.querySelector(href)
     el?.scrollIntoView({ behavior: 'smooth' })
   }
 
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault()
+    const el = document.querySelector(href)
+    el?.scrollIntoView({ behavior: 'smooth' })
+  }
+
   return (
-    <nav className={`nav ${scrolled ? 'nav--scrolled' : ''}`} id="nav">
-      <div className="nav__inner">
-        <a href="#" className="nav__logo">Sparsh Naik</a>
+    <header className={`apple-nav ${scrolled ? 'apple-nav--scrolled' : ''}`}>
+      <div className="apple-nav__inner">
+        <a
+          href="#"
+          className="apple-nav__brand"
+          onClick={(e) => {
+            e.preventDefault()
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+          }}
+        >
+          <span className="apple-nav__name">Sparsh Naik</span>
+          <span className="apple-nav__title">AI &amp; Systems</span>
+        </a>
 
-        <div className="nav__right">
-          <div className="nav__links">
-            {navItems.map((item) => (
-              <a key={item.href} href={item.href} className="nav__link">
-                {item.label}
-              </a>
-            ))}
-          </div>
+        <nav className="apple-nav__links" aria-label="Main Navigation">
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="apple-nav__link"
+              onClick={(e) => handleNavClick(e, link.href)}
+            >
+              <span className="apple-nav__link-text">{link.label}</span>
+            </a>
+          ))}
+        </nav>
 
-          <button
-            className="nav__theme-toggle"
-            onClick={toggleTheme}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+        <div className="apple-nav__actions">
+          <a
+            href={links.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="apple-nav__icon-btn"
+            aria-label="GitHub Profile"
+            title="GitHub"
           >
-            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
-          </button>
+            <GithubIcon size={16} />
+          </a>
+          <a
+            href={links.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="apple-nav__icon-btn"
+            aria-label="LinkedIn Profile"
+            title="LinkedIn"
+          >
+            <LinkedinIcon size={16} />
+          </a>
+          <a
+            href={links.resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="apple-nav__cta-btn"
+          >
+            <span>Resume</span>
+            <ArrowUpRight size={13} className="apple-nav__cta-arrow" />
+          </a>
 
           <button
-            className={`nav__hamburger ${mobileOpen ? 'nav__hamburger--open' : ''}`}
+            className="apple-nav__hamburger"
             onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
+            aria-label={mobileOpen ? 'Close Menu' : 'Open Menu'}
           >
-            <span />
-            <span />
-            <span />
+            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
 
-      <div className={`nav__mobile-menu ${mobileOpen ? 'nav__mobile-menu--open' : ''}`}>
-        {navItems.map((item) => (
-          <button
-            key={item.href}
-            className="nav__mobile-link"
-            onClick={() => handleMobileClick(item.href)}
-          >
-            {item.label}
-          </button>
-        ))}
-        <button className="nav__mobile-theme" onClick={toggleTheme}>
-          {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
-          {theme === 'dark' ? 'Light mode' : 'Dark mode'}
-        </button>
+      {/* Mobile Drawer */}
+      <div className={`apple-nav__drawer ${mobileOpen ? 'apple-nav__drawer--open' : ''}`}>
+        <div className="apple-nav__drawer-content">
+          <div className="apple-nav__drawer-links">
+            {navLinks.map((link) => (
+              <button
+                key={link.href}
+                className="apple-nav__drawer-link"
+                onClick={() => handleMobileNavClick(link.href)}
+              >
+                {link.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="apple-nav__drawer-footer">
+            <a
+              href={links.resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="apple-btn apple-btn-primary"
+              style={{ width: '100%', marginBottom: 12 }}
+            >
+              <FileText size={15} />
+              <span>View Résumé</span>
+            </a>
+            <div className="apple-nav__drawer-socials">
+              <a
+                href={links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="apple-btn apple-btn-secondary"
+                style={{ flex: 1 }}
+              >
+                <GithubIcon size={15} />
+                <span>GitHub</span>
+              </a>
+              <a
+                href={links.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="apple-btn apple-btn-secondary"
+                style={{ flex: 1 }}
+              >
+                <LinkedinIcon size={15} />
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
-    </nav>
+    </header>
   )
 }

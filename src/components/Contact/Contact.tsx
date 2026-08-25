@@ -1,112 +1,103 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Mail, FileText } from 'lucide-react'
+import { Mail, ArrowUpRight, Copy, Check, FileText } from 'lucide-react'
 import { links } from '../../data/content'
+import { GithubIcon, LinkedinIcon } from '../common/Icons'
 import { fadeUp, staggerContainer } from '../../utils/animations'
 import './Contact.css'
 
-function GithubIcon({ size = 15 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-    </svg>
-  )
-}
-
-function LinkedinIcon({ size = 15 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
-      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-    </svg>
-  )
-}
-
 export default function Contact() {
+  const [copied, setCopied] = useState(false)
+  const rawEmail = 'ssn7406n@gmail.com'
+
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText(rawEmail)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2500)
+  }
+
   return (
-    <>
-      <section className="contact" id="contact">
-        <div className="container">
-          <motion.div
-            className="contact__header"
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-80px' }}
-          >
-            <motion.p className="section-label" variants={fadeUp}>
-              Contact
-            </motion.p>
-            <motion.h2 className="section-title" variants={fadeUp}>
-              Get in touch
-            </motion.h2>
+    <section className="contact-section section-padding" id="contact">
+      <div className="container">
+        <motion.div
+          className="contact-card"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-60px' }}
+        >
+          <motion.span className="chapter-number" variants={fadeUp}>
+            07 — Get in Touch
+          </motion.span>
+
+          <motion.h2 className="contact-headline" variants={fadeUp}>
+            Let’s build something interesting.
+          </motion.h2>
+
+          <motion.p className="contact-subheading" variants={fadeUp}>
+            I’m always open to discussing ambitious engineering systems, applied research,
+            open-source projects, and opportunities across autonomous robotics,
+            distributed compute, and backend infrastructure.
+          </motion.p>
+
+          {/* Primary Action Buttons */}
+          <motion.div className="contact-actions" variants={fadeUp}>
+            <a href={links.email} className="apple-btn apple-btn-primary">
+              <Mail size={16} />
+              <span>Send an Email</span>
+            </a>
+
+            <button
+              type="button"
+              className="apple-btn apple-btn-secondary"
+              onClick={handleCopyEmail}
+              aria-label="Copy email address"
+            >
+              {copied ? <Check size={16} color="#34C759" /> : <Copy size={16} />}
+              <span>{copied ? 'Copied to clipboard!' : rawEmail}</span>
+            </button>
+
+            <a
+              href={links.resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="apple-btn apple-btn-secondary"
+            >
+              <FileText size={16} />
+              <span>View Résumé</span>
+              <ArrowUpRight size={13} />
+            </a>
           </motion.div>
 
-          <motion.div
-            className="contact__body"
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-40px' }}
-          >
-            <motion.p className="contact__text" variants={fadeUp}>
-              Open to conversations about AI systems, robotics, infrastructure
-              engineering, research collaborations, and interesting engineering
-              challenges.
-            </motion.p>
-
-            <motion.p className="contact__tagline" variants={fadeUp}>
-              "Let's build systems that survive outside the demo."
-            </motion.p>
-
-            <motion.div className="contact__links" variants={fadeUp}>
-              <a
-                href={links.email}
-                className="contact__link contact__link--primary"
-              >
-                <Mail size={15} />
-                Email
-              </a>
+          {/* Social Channels */}
+          <motion.div className="contact-socials" variants={fadeUp}>
+            <span className="contact-socials__label">Connect on:</span>
+            <div className="contact-socials__links">
               <a
                 href={links.github}
-                className="contact__link"
                 target="_blank"
                 rel="noopener noreferrer"
+                className="contact-social-link"
               >
-                <GithubIcon />
-                GitHub
+                <GithubIcon size={15} />
+                <span>GitHub</span>
+                <ArrowUpRight size={12} />
               </a>
+              <span className="contact-social-dot">·</span>
               <a
                 href={links.linkedin}
-                className="contact__link"
                 target="_blank"
                 rel="noopener noreferrer"
+                className="contact-social-link"
               >
-                <LinkedinIcon />
-                LinkedIn
+                <LinkedinIcon size={15} />
+                <span>LinkedIn</span>
+                <ArrowUpRight size={12} />
               </a>
-              <a
-                href={links.resume}
-                className="contact__link"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <FileText size={15} />
-                Resume
-              </a>
-            </motion.div>
+            </div>
           </motion.div>
-        </div>
-      </section>
-
-      <footer className="footer">
-        <div className="container">
-          <div className="footer__inner">
-            <p className="footer__text">
-              © {new Date().getFullYear()} Sparsh Naik
-            </p>
-            <p className="footer__right">Built with care</p>
-          </div>
-        </div>
-      </footer>
-    </>
+        </motion.div>
+      </div>
+    </section>
   )
 }

@@ -1,99 +1,128 @@
 import { motion } from 'framer-motion'
-import { experience, achievements, education } from '../../data/content'
+import { Briefcase, GraduationCap } from 'lucide-react'
+import { experiences, education, timeline } from '../../data/content'
 import { fadeUp, staggerContainer } from '../../utils/animations'
 import './Experience.css'
 
 export default function Experience() {
   return (
-    <section className="experience" id="experience">
+    <section className="experience-section section-padding" id="experience">
       <div className="container">
+        {/* Chapter Header */}
         <motion.div
-          className="experience__header"
+          className="chapter-header"
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: '-80px' }}
+          viewport={{ once: true, margin: '-60px' }}
         >
-          <motion.p className="section-label" variants={fadeUp}>
-            Background
-          </motion.p>
-          <motion.h2 className="section-title" variants={fadeUp}>
-            Education, Leadership &amp; Achievements
+          <motion.span className="chapter-number" variants={fadeUp}>
+            04 — Experience &amp; Leadership
+          </motion.span>
+          <motion.h2 className="chapter-title" variants={fadeUp}>
+            Industry &amp; Institutional Leadership
           </motion.h2>
-        </motion.div>
-
-        <div className="experience__columns">
-          {/* Education */}
-          <motion.div
-            className="experience__col"
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-40px' }}
-          >
-            <motion.p className="experience__col-label" variants={fadeUp}>
-              Education
-            </motion.p>
-            {education.map((edu) => (
-              <motion.div key={edu.institution} className="experience__entry" variants={fadeUp}>
-                <div className="experience__entry-header">
-                  <p className="experience__role">{edu.degree}</p>
-                  <span className="experience__dates">{edu.dates}</span>
-                </div>
-                <p className="experience__org">{edu.institution}</p>
-                <p className="experience__grade">{edu.grade}</p>
-              </motion.div>
-            ))}
-          </motion.div>
-
-          {/* Leadership & Activities */}
-          <motion.div
-            className="experience__col"
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-40px' }}
-          >
-            <motion.p className="experience__col-label" variants={fadeUp}>
-              Leadership &amp; Activities
-            </motion.p>
-            {experience.map((exp) => (
-              <motion.div key={`${exp.role}-${exp.organization}`} className="experience__entry" variants={fadeUp}>
-                <div className="experience__entry-header">
-                  <p className="experience__role">{exp.role}</p>
-                  <span className="experience__dates">{exp.dates}</span>
-                </div>
-                <p className="experience__org">{exp.organization}</p>
-                <ul className="experience__bullets">
-                  {exp.responsibilities.map((r, i) => (
-                    <li key={i} className="experience__bullet">{r}</li>
-                  ))}
-                </ul>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-
-        {/* Achievements */}
-        <motion.div
-          className="experience__achievements"
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-40px' }}
-        >
-          <motion.p className="experience__col-label" variants={fadeUp}>
-            Achievements
+          <motion.p className="chapter-desc" variants={fadeUp}>
+            Hands-on engineering internships, student organization leadership,
+            and campus community building.
           </motion.p>
-          <motion.div className="experience__achievement-list" variants={staggerContainer}>
-            {achievements.map((a, i) => (
-              <motion.div key={i} className="experience__achievement" variants={fadeUp}>
-                <span className="experience__achievement-bullet">—</span>
-                <p className="experience__achievement-text">{a.text}</p>
-              </motion.div>
-            ))}
-          </motion.div>
         </motion.div>
+
+        {/* Experience Cards */}
+        <div className="experience-grid">
+          {/* Industry Experience & Leadership */}
+          <div className="experience-column">
+            <h3 className="experience-subheading">
+              <Briefcase size={18} className="experience-subheading__icon" />
+              <span>Roles &amp; Positions</span>
+            </h3>
+
+            <div className="experience-cards-list">
+              {experiences.map((exp) => (
+                <motion.div
+                  key={exp.role}
+                  className="experience-card"
+                  variants={fadeUp}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, margin: '-40px' }}
+                >
+                  <div className="experience-card__top">
+                    <span className="experience-card__type-tag">
+                      {exp.type === 'industry' ? 'Industry' : 'Leadership'}
+                    </span>
+                    <span className="experience-card__dates">{exp.dates}</span>
+                  </div>
+
+                  <h4 className="experience-card__role">{exp.role}</h4>
+                  <p className="experience-card__org">{exp.organization}</p>
+
+                  {exp.summary && (
+                    <p className="experience-card__summary">{exp.summary}</p>
+                  )}
+
+                  <ul className="experience-card__list">
+                    {exp.responsibilities.map((resp, i) => (
+                      <li key={i}>{resp}</li>
+                    ))}
+                  </ul>
+
+                  {exp.technologies && (
+                    <div className="experience-card__tech">
+                      {exp.technologies.map((t) => (
+                        <span key={t} className="apple-tag">
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          {/* Education & Chronological Milestones */}
+          <div className="experience-column">
+            <h3 className="experience-subheading">
+              <GraduationCap size={18} className="experience-subheading__icon" />
+              <span>Education &amp; Chronology</span>
+            </h3>
+
+            {/* Education Box */}
+            <div className="education-list">
+              {education.map((edu) => (
+                <div key={edu.institution} className="education-card">
+                  <div className="education-card__top">
+                    <span className="education-card__grade">{edu.grade}</span>
+                    <span className="education-card__dates">{edu.dates}</span>
+                  </div>
+                  <h4 className="education-card__degree">{edu.degree}</h4>
+                  <p className="education-card__inst">{edu.institution}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* Chronological Timeline */}
+            <div className="timeline-container">
+              <h4 className="timeline-heading">Key Milestones</h4>
+              <div className="timeline-track">
+                {timeline.map((entry) => (
+                  <div key={entry.year} className="timeline-entry">
+                    <div className="timeline-entry__year">{entry.year}</div>
+                    <div className="timeline-entry__content">
+                      <p className="timeline-entry__milestone">{entry.milestone}</p>
+                      <ul className="timeline-entry__details">
+                        {entry.details.map((d, idx) => (
+                          <li key={idx}>{d}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   )

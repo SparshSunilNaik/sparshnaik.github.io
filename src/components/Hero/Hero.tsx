@@ -1,111 +1,186 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowDown } from 'lucide-react'
-import { interests, links, currentlyBuilding } from '../../data/content'
+import { ArrowDown, ArrowUpRight, Cpu, Eye, Activity, ShieldCheck, Database, Layers, Play } from 'lucide-react'
+import { links } from '../../data/content'
 import { fadeUp, staggerContainer } from '../../utils/animations'
 import './Hero.css'
 
-function GithubIcon({ size = 16 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-    </svg>
-  )
+interface HeroNode {
+  id: string
+  label: string
+  sublabel: string
+  category: string
+  icon: typeof Eye
+  stat: string
 }
 
-function LinkedinIcon({ size = 16 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
-      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-    </svg>
-  )
-}
-
-function scrollToProject(id: string) {
-  const el = document.getElementById(`project-${id}`)
-  el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-}
+const systemNodes: HeroNode[] = [
+  { id: 'perception', label: 'RGB Perception', sublabel: 'Monocular stream & anchor tracking', category: 'Perception', icon: Eye, stat: '30 FPS' },
+  { id: 'egocontext', label: 'Ego-Context Memory', sublabel: 'Stateful temporal buffer', category: 'Memory', icon: Database, stat: 'Live Buffer' },
+  { id: 'reasoning', label: 'VLA Reasoning Core', sublabel: 'Subgoal & trajectory planning', category: 'Inference', icon: Cpu, stat: 'Async Loop' },
+  { id: 'fastapi', label: 'FastAPI Gateway', sublabel: 'Edge & cloud communication', category: 'Backend', icon: Layers, stat: 'REST / WS' },
+  { id: 'gpu', label: 'GPU Cluster & Scheduler', sublabel: 'K8s metrics-driven scaling', category: 'Compute', icon: Activity, stat: 'CUDA Replicas' },
+  { id: 'safety', label: 'Safety Supervisor', sublabel: 'Stale-frame & yaw-scan recovery', category: 'Control', icon: ShieldCheck, stat: 'Zero Collision' },
+]
 
 export default function Hero() {
+  const [selectedNode, setSelectedNode] = useState<HeroNode | null>(systemNodes[0])
+
   return (
-    <section className="hero" id="hero">
+    <section className="hero-section" id="hero">
       <div className="container">
         <motion.div
-          className="hero__content"
+          className="hero-header"
           variants={staggerContainer}
           initial="hidden"
           animate="visible"
         >
-          <motion.h1 className="hero__headline" variants={fadeUp}>
-            <span>Building intelligent systems</span>
-            <span>at the intersection of AI,</span>
-            <span>robotics, and infrastructure.</span>
-          </motion.h1>
-
-          <motion.p className="hero__subheading" variants={fadeUp}>
-            CS(AI) student at KLE Technological University. Working on autonomous
-            robotic navigation, 5G edge platforms, applied ML research, and
-            cloud infrastructure.
-          </motion.p>
-
-          <motion.div className="hero__status" variants={fadeUp}>
-            <p className="hero__status-label">Currently building</p>
-            <p className="hero__status-items">
-              {currentlyBuilding.map((item, i) => (
-                <span key={item.targetId}>
-                  {i > 0 && <span className="hero__status-dot">·</span>}
-                  <button
-                    className="hero__status-link"
-                    onClick={() => scrollToProject(item.targetId)}
-                    type="button"
-                  >
-                    {item.label}
-                  </button>
-                </span>
-              ))}
-            </p>
+          {/* Eyebrow */}
+          <motion.div className="hero-eyebrow" variants={fadeUp}>
+            <span className="hero-eyebrow__badge">Computer Science · AI · Systems</span>
+            <span className="hero-eyebrow__location">KLE Technological University</span>
           </motion.div>
 
-          <motion.div className="hero__actions" variants={fadeUp}>
-            <a href="#work" className="hero__btn hero__btn--primary">
+          {/* Display Headline */}
+          <motion.h1 className="hero-headline" variants={fadeUp}>
+            I build intelligent systems <br className="hero-headline__br" />
+            that move beyond <em className="hero-headline__accent">demos.</em>
+          </motion.h1>
+
+          {/* Subheading */}
+          <motion.p className="hero-subheading" variants={fadeUp}>
+            Computer Science &amp; AI student engineering Vision-Language-Action systems,
+            autonomous drone navigation, 5G MEC edge platforms, GPU infrastructure,
+            and deterministic AI software.
+          </motion.p>
+
+          {/* CTAs */}
+          <motion.div className="hero-actions" variants={fadeUp}>
+            <a href="#work" className="apple-btn apple-btn-primary">
+              <span>Explore my work</span>
               <ArrowDown size={14} />
-              View Projects
-            </a>
-            <a
-              href={links.resume}
-              className="hero__btn hero__btn--secondary"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Resume
             </a>
             <a
               href={links.github}
-              className="hero__btn hero__btn--secondary hero__btn--icon"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="GitHub"
+              className="apple-btn apple-btn-secondary"
             >
-              <GithubIcon size={16} />
+              <span>GitHub</span>
+              <ArrowUpRight size={14} />
             </a>
             <a
-              href={links.linkedin}
-              className="hero__btn hero__btn--secondary hero__btn--icon"
+              href={links.resume}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="LinkedIn"
+              className="apple-btn apple-btn-secondary"
             >
-              <LinkedinIcon size={16} />
+              <span>Download Resume</span>
+              <ArrowUpRight size={14} />
             </a>
           </motion.div>
 
-          <motion.div className="hero__interests" variants={fadeUp}>
-            {interests.map((interest, i) => (
-              <span key={interest} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                {i > 0 && <span className="hero__interest-dot" />}
-                <span className="hero__interest">{interest}</span>
-              </span>
-            ))}
+          {/* Status Marker */}
+          <motion.div className="hero-status" variants={fadeUp}>
+            <span className="hero-status__pulse" />
+            <span className="hero-status__label">Currently building:</span>
+            <span className="hero-status__item">Cobot</span>
+            <span className="hero-status__dot">·</span>
+            <span className="hero-status__item">Polaris (Autonomous Drone Nav</span>
           </motion.div>
+        </motion.div>
+
+        {/* Hero Interactive Engineering Visual */}
+        <motion.div
+          className="hero-visual"
+          variants={fadeUp}
+          initial="hidden"
+          animate="visible"
+        >
+          <div className="hero-visual__header">
+            <div className="hero-visual__title-bar">
+              <span className="hero-visual__dot hero-visual__dot--red" />
+              <span className="hero-visual__dot hero-visual__dot--yellow" />
+              <span className="hero-visual__dot hero-visual__dot--green" />
+              <span className="hero-visual__title">System Architecture · Perception to Actuation Loop</span>
+            </div>
+            <div className="hero-visual__live-tag">
+              <span className="hero-visual__live-indicator" />
+              <span>Interactive Pipeline</span>
+            </div>
+          </div>
+
+          <div className="hero-visual__canvas">
+            {/* Systems Grid */}
+            <div className="hero-visual__nodes">
+              {systemNodes.map((node) => {
+                const IconComponent = node.icon
+                const isSelected = selectedNode?.id === node.id
+                return (
+                  <button
+                    key={node.id}
+                    className={`hero-node-card ${isSelected ? 'hero-node-card--active' : ''}`}
+                    onClick={() => setSelectedNode(node)}
+                    type="button"
+                  >
+                    <div className="hero-node-card__top">
+                      <div className="hero-node-card__icon-wrap">
+                        <IconComponent size={16} />
+                      </div>
+                      <span className="hero-node-card__category">{node.category}</span>
+                      <span className="hero-node-card__stat">{node.stat}</span>
+                    </div>
+                    <h3 className="hero-node-card__label">{node.label}</h3>
+                    <p className="hero-node-card__sublabel">{node.sublabel}</p>
+                  </button>
+                )
+              })}
+            </div>
+
+            {/* Pipeline Data Stream Visual */}
+            <div className="hero-pipeline-bar">
+              <div className="hero-pipeline-step">
+                <Play size={12} className="hero-pipeline-icon" />
+                <span>Sensory Feed</span>
+              </div>
+              <div className="hero-pipeline-connector">
+                <span className="hero-pipeline-pulse" />
+              </div>
+              <div className="hero-pipeline-step">
+                <span>Ego Context</span>
+              </div>
+              <div className="hero-pipeline-connector">
+                <span className="hero-pipeline-pulse hero-pipeline-pulse--delay1" />
+              </div>
+              <div className="hero-pipeline-step">
+                <span>VLA Inference</span>
+              </div>
+              <div className="hero-pipeline-connector">
+                <span className="hero-pipeline-pulse hero-pipeline-pulse--delay2" />
+              </div>
+              <div className="hero-pipeline-step">
+                <span>Safety Guard</span>
+              </div>
+              <div className="hero-pipeline-connector">
+                <span className="hero-pipeline-pulse hero-pipeline-pulse--delay3" />
+              </div>
+              <div className="hero-pipeline-step">
+                <span>Motor Actuation</span>
+              </div>
+            </div>
+
+            {/* Node Inspector Bar */}
+            {selectedNode && (
+              <div className="hero-visual__inspector">
+                <div className="hero-inspector__badge">{selectedNode.category}</div>
+                <div className="hero-inspector__content">
+                  <strong className="hero-inspector__name">{selectedNode.label}:</strong>{' '}
+                  <span className="hero-inspector__desc">{selectedNode.sublabel}</span>
+                </div>
+                <span className="hero-inspector__metric">Verified Status: {selectedNode.stat}</span>
+              </div>
+            )}
+          </div>
         </motion.div>
       </div>
     </section>
