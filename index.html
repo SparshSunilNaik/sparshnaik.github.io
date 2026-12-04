@@ -1,46 +1,40 @@
 <!doctype html>
 <html lang="en">
-
-<head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- Primary Meta -->
-  <title>Sparsh Naik — AI &amp; Systems Engineer</title>
-  <meta name="description"
-    content="Sparsh Naik — Computer Science &amp; AI engineer building autonomous agents, Vision-Language-Action systems, backend platforms, GPU infrastructure, and intelligent software. Best Paper Award COMSIA 2026." />
-  <meta name="author" content="Sparsh Sunil Naik" />
-  <meta name="theme-color" content="#FFFFFF" />
-
-  <!-- Canonical -->
-  <link rel="canonical" href="https://sparshsunilnaik.tech/" />
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://sparshsunilnaik.tech/" />
-  <meta property="og:title" content="Sparsh Naik — AI &amp; Systems Engineer" />
-  <meta property="og:description"
-    content="Computer Science &amp; AI engineer building autonomous agents, Vision-Language-Action systems, backend platforms, GPU infrastructure, and intelligent software." />
-  <meta property="og:locale" content="en_US" />
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Sparsh Naik — AI &amp; Systems Engineer" />
-  <meta name="twitter:description"
-    content="Computer Science &amp; AI engineer building autonomous agents, Vision-Language-Action systems, backend platforms, GPU infrastructure, and intelligent software." />
-
-  <!-- Google Fonts: Outfit (Display), Space Grotesk (Body/UI), Instrument Serif (Editorial), JetBrains Mono (Technical Metadata) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-    rel="stylesheet" />
-</head>
-
-<body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
-</body>
-
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#E6E5E0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#070707" media="(prefers-color-scheme: dark)" />
+    <title>Sparsh Naik — AI & systems engineer</title>
+    <meta
+      name="description"
+      content="Sparsh Naik builds robots that find their way with one camera, drones that fly without GPS, and the GPU clusters and networks underneath."
+    />
+    <meta property="og:title" content="Sparsh Naik — AI & systems engineer" />
+    <meta property="og:description" content="Robots, drones, GPU clusters and the AI that runs on them." />
+    <meta property="og:type" content="website" />
+    <script>
+      // Set the theme before first paint so there is no flash
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('theme')
+          var dark = saved ? saved === 'dark' : true
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark'
+        }
+      })()
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Instrument+Serif:ital@0;1&family=Caveat:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

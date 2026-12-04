@@ -1,17 +1,9 @@
 # Sparsh Naik — Portfolio
 
-Personal portfolio built with React, TypeScript, and Vite.
+Personal portfolio: React 19, TypeScript and Vite, deployed to GitHub Pages at
+[sparshsunilnaik.tech](https://sparshsunilnaik.tech).
 
-**Live:** [sparshnaik.github.io](https://sparshnaik.github.io)
-
-## Tech Stack
-
-- React 19 + TypeScript
-- Vite 8
-- Framer Motion
-- CSS Variables (dark/light theme)
-
-## Development
+## Develop
 
 ```bash
 npm install
@@ -25,16 +17,23 @@ npm run build
 npm run preview
 ```
 
+## Where things live
+
+| What | Where |
+| --- | --- |
+| All text, projects, links | `src/data/content.ts` |
+| Point-cloud terrain behind the page | `src/components/PointCloud.tsx` |
+| Music player | `src/music/` |
+| Songs and playlist | `public/music/` (see its README) |
+| Design tokens and base styles | `src/styles.css` |
+| Section styles (reels, laurels, tickets, credits) | `src/film.css` |
+| Portrait and avatar images | `public/img/` |
+
+## Music
+
+Drop audio files into `public/music/` and list them in `public/music/playlist.json`.
+Only publish audio you own or have the rights to share.
+
 ## Deployment
 
-Deployed automatically via GitHub Actions on push to `main`.
-
-The workflow at `.github/workflows/deploy.yml` builds the site and publishes to GitHub Pages.
-
-## Content
-
-All portfolio content is in `src/data/content.ts`.
-
-## License
-
-MIT
+Every push to `main` builds and publishes through `.github/workflows/deploy.yml`.

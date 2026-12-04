@@ -1,47 +1,33 @@
-import { useState } from 'react'
-import Nav from './components/Nav/Nav'
-import Hero from './components/Hero/Hero'
-import Metrics from './components/Metrics/Metrics'
-import FeaturedProjects from './components/Projects/FeaturedProjects'
-import AdditionalProjects from './components/Projects/AdditionalProjects'
-import Research from './components/Research/Research'
-import Experience from './components/Experience/Experience'
-import TechStack from './components/TechStack/TechStack'
-import About from './components/About/About'
-import Contact from './components/Contact/Contact'
-import Footer from './components/Footer/Footer'
-import ProjectDeepDive from './components/ProjectDeepDive/ProjectDeepDive'
-
-import { flagshipProjects, additionalProjects } from './data/content'
-import type { Project } from './types'
+import { Nav } from './components/Nav'
+import { Hero } from './components/Hero'
+import { Work } from './components/Work'
+import { RightNow } from './components/RightNow'
+import { Contact, Credits, Footer, MoreProjects, Research } from './components/Sections'
+import { FilmStrip } from './components/FilmStrip'
+import { MusicProvider } from './music/MusicProvider'
+import { Dock } from './music/Dock'
+import { PointCloud } from './components/PointCloud'
 
 export default function App() {
-  const [activeProjectForDeepDive, setActiveProjectForDeepDive] = useState<Project | null>(null)
-
   return (
-    <>
+    <MusicProvider>
+      <PointCloud />
+      <a className="skip" href="#work">
+        Skip to content
+      </a>
       <Nav />
-      <main id="main-content">
+      <main>
         <Hero />
-        <Metrics />
-        <FeaturedProjects
-          projects={flagshipProjects}
-          onSelectProject={(p) => setActiveProjectForDeepDive(p)}
-        />
-        <AdditionalProjects projects={additionalProjects} />
+        <FilmStrip />
+        <Work />
         <Research />
-        <Experience />
-        <TechStack />
-        <About />
+        <RightNow />
+        <MoreProjects />
+        <Credits />
         <Contact />
       </main>
       <Footer />
-
-      {/* Interactive Project Deep Dive Overlay */}
-      <ProjectDeepDive
-        project={activeProjectForDeepDive}
-        onClose={() => setActiveProjectForDeepDive(null)}
-      />
-    </>
+      <Dock />
+    </MusicProvider>
   )
 }
